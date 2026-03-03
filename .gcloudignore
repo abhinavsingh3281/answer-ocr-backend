@@ -1,0 +1,15 @@
+# Ignore these when deploying to App Engine (smaller/faster uploads)
+.git
+.gitignore
+venv
+.venv
+.env
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.idea
+.vscode
+*.md
+!README.md
+.DS_Store

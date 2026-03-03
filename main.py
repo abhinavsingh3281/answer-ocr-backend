@@ -313,3 +313,21 @@ async def upload_answer_cpu(
 @app.get("/")
 def health():
     return {"status": "OCR API Running"}
+
+
+@app.get("/health/ready")
+def health_ready():
+    """Readiness: instance can accept traffic."""
+    return {"status": "ready"}
+
+
+@app.get("/health/live")
+def health_live():
+    """Liveness: instance is alive."""
+    return {"status": "live"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+    port = int(os.environ.get("PORT", 9000))
+    uvicorn.run(app, host="0.0.0.0", port=port)

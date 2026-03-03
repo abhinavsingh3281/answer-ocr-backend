@@ -1,0 +1,47 @@
+# Google App Engine - Answer OCR Backend (free tier)
+# Second service - not default (deploy with: gcloud app deploy)
+runtime: python312
+env: standard
+service: ocr
+
+# FastAPI needs ASGI server
+entrypoint: gunicorn main:app -k uvicorn.workers.UvicornWorker -b :9000
+
+# Free tier: F1 (256MB). Note: PaddleOCR may need F2+ if you hit OOM.
+instance_class: F1
+
+# Basic scaling for free tier
+automatic_scaling:
+  min_instances: 1
+  max_instances: 2
+  target_cpu_utilization: 0.65
+
+# Environment variables (add as needed)
+# env_variables:
+#   GCP_PROJECT_ID: "your-project-id"
+
+# Enhanced health check configuration for graceful deployment
+readiness_check:
+  path: "/health/ready"
+  check_interval_sec: 3
+  timeout_sec: 2
+  failure_threshold: 3
+  success_threshold: 2
+
+liveness_check:
+  path: "/health/live"
+  check_interval_sec: 30
+  timeout_sec: 4
+  failure_threshold: 4
+  success_threshold: 2
+
+# Network settings for health check reliability
+network:
+  session_affinity: true
+  forwarded_ports:
+    - 9000
+
+handlers:
+  - url: /.*
+    script: auto
+    secure: always
