@@ -1,16 +1,8 @@
-# Core
-fastapi>=0.100.0
-uvicorn[standard]>=0.23.0
-gunicorn>=21.0.0
-
-# OCR
-paddleocr>=2.7.0
-paddlepaddle>=2.5.0
-opencv-python-headless>=4.8.0
-Pillow>=9.0.0
-pillow-heif>=0.13.0
-
-# Optional (Vision disabled in main.py)
-# google-cloud-vision>=3.0.0
-# pdf2image>=1.16.0
-# pytesseract>=0.3.10
+fastapi
+uvicorn
+opencv-python-headless
+paddlepaddle
+paddleocr
+pillow
+numpy
+python-multipart
